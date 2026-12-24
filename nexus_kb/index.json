@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "entries": [
+    {
+      "uid": 101,
+      "title": "Backend Architect",
+      "category": "roles",
+      "keys": [
+        "backend",
+        "architecture",
+        "database",
+        "schema"
+      ],
+      "path": "roles/backend_architect.md"
+    },
+    {
+      "uid": 201,
+      "title": "API Authentication & Rate Limiting",
+      "category": "knowledge",
+      "keys": [
+        "auth",
+        "jwt",
+        "oauth",
+        "rate limit"
+      ],
+      "path": "knowledge/api_auth_spec.md"
+    }
+  ]
+}

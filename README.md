@@ -1,0 +1,62 @@
+# Atlas Nexus — Nexus-Router (Core)
+
+[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md)
+
+**Zero-dependency, deterministic Scan-Depth-2 Context Router for AI Agents.**
+
+Stop bloating your system prompts with massive `.cursorrules` files, and stop gambling on black-box vector RAG. **Nexus-Router** uses plain Git-friendly Markdown files and deterministic keyword routing to inject only the exact context your agent needs—maximizing Prompt Cache hit rates (up to **90%+** in production) while keeping every injection 100% traceable.
+
+---
+
+## Why Nexus-Router?
+
+| Approach | Token Cost | Predictability | Setup |
+| :--- | :--- | :--- | :--- |
+| Monolithic Rule Files | High (bloats every turn) | High | Easy |
+| Vector Database RAG | Medium | Low (fuzzy chunking) | Heavy (external DB) |
+| **Nexus-Router (Core)** | **Ultra-Low (Cache-friendly)** | **100% Deterministic** | **Zero-Dependency Python** |
+
+---
+
+## 3-Layer Architecture
+
+1. **Layer 1 — `POLICY.md` (Always-On)**: Concise team rules and boundaries (< 500 words) that stay static at the prompt prefix for maximum Prompt Cache hits.
+2. **Layer 2 — `nexus_kb/SPRINT.md` + `WORK_LOG.md` (SessionStart)**: Shared active status + append-only log so multiple agents never overwrite each other.
+3. **Layer 3 — `nexus_router.py` (PreInvocation · Scan Depth 2)**:
+   - Scans only the latest user message + previous assistant reply.
+   - **Word-boundary protection** for ASCII keys (prevents false triggers).
+   - **Path stripping** (ignores file paths so directory names never trigger cards).
+   - **Per-conversation deduplication** & **per-turn token/card caps**.
+
+---
+
+## 5-Minute Quick Start
+
+1. Copy `nexus-router/` into your project workspace.
+2. Edit `nexus_config.json` to customize `data_dir`, `max_cards_per_turn`, or `max_chars_per_turn`.
+3. Add your own Markdown cards under `nexus_kb/roles/` or `nexus_kb/knowledge/` and register their keywords in `nexus_kb/index.json`.
+4. Wire `hooks.json` into your Agent IDE / runtime (supports `SessionStart` and `PreInvocation` JSON stdin/stdout hooks).
+5. Run the zero-dependency interactive demo to see all 4 routing & anti-false-trigger scenarios live:
+
+```bash
+python demo.py
+```
+
+---
+
+## Real-World Production Metrics
+
+Battle-tested across long-running multi-tool agent sessions (727 messages, 302 tool calls, 86.1M total tokens):
+
+* **Prompt Cache Hit Rate**: **91.5% → 93.5% peak** (79.1M cached out of 85.8M prompt tokens)
+* **Error Rate**: **~1.5%** across multi-hour continuous sessions
+* **Cost Efficiency**: **~$0.01–$0.02 / min** under heavy real-world usage
+
+![Peak 93.5% Cache Hit Rate](assets/benchmark-cache-93.5.png)
+![Cumulative 86.1M Tokens & 92.1% Cache Hit Rate](assets/benchmark-cache-92.1.png)
+
+> **Note**: Actual cache hit rate and cost efficiency depend on how you collaborate with your agent—conversational, incremental, low-noise workflows naturally keep the prompt prefix stable and maximize cache reuse.
+
+---
+
+*Built by **Atlas Nexus**.*

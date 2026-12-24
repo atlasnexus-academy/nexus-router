@@ -1,0 +1,22 @@
+{
+  "project_name": "Atlas Nexus — Nexus-Router",
+  "data_dir": "nexus_kb",
+  "index_file": "index.json",
+  "session_start_file": "SPRINT.md",
+  "state_file": ".router_state.json",
+  "session_start_header": "[Nexus-Router | Session Context]",
+  "injection_header": "[Nexus-Router | Matched: {keys}]",
+  "max_cards_per_turn": 3,
+  "max_chars_per_turn": 7500,
+  "max_tracked_convs": 50,
+  "min_key_length": 2,
+  "skip_keys": [],
+  "priority_categories": [
+    "roles"
+  ],
+  "priority_bonus": 5,
+  "strip_patterns": [
+    "file:///\\S+",
+    "[A-Za-z]:\\\\[^\\s\"'<>|]+"
+  ]
+}

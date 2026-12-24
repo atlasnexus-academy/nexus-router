@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "command": "python nexus_router.py",
+        "timeout": 5000
+      }
+    ],
+    "PreInvocation": [
+      {
+        "command": "python nexus_router.py",
+        "timeout": 5000
+      }
+    ]
+  }
+}
