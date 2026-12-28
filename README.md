@@ -59,4 +59,15 @@ Battle-tested across long-running multi-tool agent sessions (727 messages, 302 t
 
 ---
 
+## Paid extensions (DLC)
+
+This Core repository is MIT-licensed and fully usable on its own. The optional paid add-ons below are not required.
+
+- **[Atlas Nexus DLC-1: Multi-Source Hot-Reload & Regression Pack](https://atlasnexus.gumroad.com/l/koeaif)** — USD $12. Includes `nexus_sync.py` (incremental multi-source indexer for `.md` / `.txt` / `.json`, YAML frontmatter parsing, mtime+size hot-reload with stable UIDs, `index.json` + `INDEX.md`, `--watch` mode) and a 7-point regression suite. Requires this Core repo cloned as a sibling folder named `nexus-router`.
+- **[Atlas Nexus DLC-2: Enterprise Guard & Tamper-Evident Audit Pack](https://atlasnexus.gumroad.com/l/qalrgl)** — USD $19. Includes `nexus_guard.py` (deterministic secret blocking, PII redaction, role-based category allowlist, SHA-256 hash-chained audit log with `verify_audit_chain`) and a 4-point test suite.
+
+Both packs are pure Python 3.10+ standard library with zero external dependencies.
+
+---
+
 *Built by **Atlas Nexus**.*
