@@ -4,6 +4,9 @@
 
 **Zero-dependency, deterministic Scan-Depth-2 Context Router for AI Agents.**
 
+![Multi-Agent Shared Specs Demo](assets/demo-multi-agent.gif)
+*Live stdout capture of [`examples/multi_agent_team/run_team_demo.py`](examples/multi_agent_team/run_team_demo.py): PM, Backend, and QA agents sharing one spec library with deterministic routing and session deduplication.*
+
 Large always-on rule files bloat every turn. Vector retrieval can be hard to predict or debug. **Nexus-Router** uses plain Git-friendly Markdown files and deterministic keyword routing so you can see exactly what got injected and why. In our own long sessions we measured a 91.5–93.5% cache hit rate (see Measured results). Injections stay traceable.
 
 ---
