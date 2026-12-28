@@ -4,7 +4,7 @@
 
 **Zero-dependency, deterministic Scan-Depth-2 Context Router for AI Agents.**
 
-Stop bloating your system prompts with massive `.cursorrules` files, and stop gambling on black-box vector RAG. **Nexus-Router** uses plain Git-friendly Markdown files and deterministic keyword routing to inject only the exact context your agent needs—maximizing Prompt Cache hit rates (up to **90%+** in production) while keeping every injection 100% traceable.
+Large always-on rule files bloat every turn. Vector retrieval can be hard to predict or debug. **Nexus-Router** uses plain Git-friendly Markdown files and deterministic keyword routing so you can see exactly what got injected and why. In our own long sessions we measured a 91.5–93.5% cache hit rate (see Measured results). Injections stay traceable.
 
 ---
 
@@ -14,7 +14,7 @@ Stop bloating your system prompts with massive `.cursorrules` files, and stop ga
 | :--- | :--- | :--- | :--- |
 | Monolithic Rule Files | High (bloats every turn) | High | Easy |
 | Vector Database RAG | Medium | Low (fuzzy chunking) | Heavy (external DB) |
-| **Nexus-Router (Core)** | **Ultra-Low (Cache-friendly)** | **100% Deterministic** | **Zero-Dependency Python** |
+| Nexus-Router (Core) | Low (cache-friendly prefix) | Deterministic | Zero-Dependency Python |
 
 ---
 
@@ -44,9 +44,9 @@ python demo.py
 
 ---
 
-## Real-World Production Metrics
+## Measured results (author's own sessions)
 
-Battle-tested across long-running multi-tool agent sessions (727 messages, 302 tool calls, 86.1M total tokens):
+Measured across long-running multi-tool agent sessions (727 messages, 302 tool calls, 86.1M total tokens):
 
 * **Prompt Cache Hit Rate**: **91.5% → 93.5% peak** (79.1M cached out of 85.8M prompt tokens)
 * **Error Rate**: **~1.5%** across multi-hour continuous sessions
