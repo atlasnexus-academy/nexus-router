@@ -48,4 +48,15 @@ python demo.py
 
 ---
 
+## 付費擴充（DLC）
+
+本核心版採 MIT 授權，可獨立完整使用。下列付費套件為選用，並非使用核心版的必要條件。
+
+- **[Atlas Nexus DLC-1: Multi-Source Hot-Reload & Regression Pack](https://atlasnexus.gumroad.com/l/koeaif)** — 售價 USD $12。內含 `nexus_sync.py`（針對 `.md` / `.txt` / `.json` 的增量多來源索引、YAML frontmatter 解析、以 mtime+size 熱重載並維持穩定 UID、產出 `index.json` + `INDEX.md`、`--watch` 模式）以及 7 項回歸測試。需將本核心版倉庫複製為同層、名稱為 `nexus-router` 的資料夾。
+- **[Atlas Nexus DLC-2: Enterprise Guard & Tamper-Evident Audit Pack](https://atlasnexus.gumroad.com/l/qalrgl)** — 售價 USD $19。內含 `nexus_guard.py`（確定性密鑰攔截、個資去識別、依角色的分類允許清單、SHA-256 雜湊鏈結稽核日誌與 `verify_audit_chain`）以及 4 項測試。
+
+兩套件皆為純 Python 3.10+ 標準函式庫，零外部依賴。
+
+---
+
 *由 **Atlas Nexus** 出品。*
