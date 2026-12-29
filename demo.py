@@ -17,7 +17,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 ROUTER = BASE_DIR / "nexus_router.py"
-STATE_FILE = BASE_DIR / ".router_state.json"
+STATE_FILE = BASE_DIR / "nexus_kb" / ".router_state.json"
 
 
 def run_hook(payload: dict) -> dict:
